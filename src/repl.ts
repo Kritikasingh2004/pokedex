@@ -1,4 +1,5 @@
 import { createInterface } from "readline";
+import { getCommands } from "./get_commands.js";
 
 export function cleanInput(input: string): string[] {
     const output = input.toLowerCase().split(/\s+/).filter((word) => word !== "");
@@ -22,7 +23,18 @@ export function startREPL() {
             return;
         }
 
-        console.log(`Your command was: ${input[0]}`);
+        const commands = getCommands();
+        const cmd = commands[input[0]];
+        if (cmd) {
+            try {
+                cmd.callback(commands);
+            } catch (error) {
+                console.error(error);
+            }
+        } else {
+            console.log(`Unknown command`);
+        }
+
 
         rl.prompt();
     })

@@ -1,4 +1,5 @@
 import { cleanInput } from "./repl.js";
+import { getCommands } from "./get_commands.js";
 
 import { describe, expect, test } from "vitest";
 
@@ -43,5 +44,16 @@ describe.each([
             // likewise, the `toBe` function will fail the test if the values are not equal
             expect(actual[i]).toBe(expected[i]);
         }
+    })
+})
+
+describe("getCommands", () => {
+    test("Includes help and exit commands", () => {
+        const commands = getCommands();
+
+        expect(commands).toHaveProperty("help");
+        expect(commands).toHaveProperty("exit");
+        expect(commands.help.name).toBe("help");
+        expect(typeof commands.exit.callback).toBe("function");
     })
 })
